@@ -1,0 +1,4 @@
+interface:
+  display_name: "D2P Test Quality"
+  short_description: "Choose useful tests and verify safe test removal"
+  default_prompt: "Use $d2p-test-quality to check which failures these tests catch and verify any proposed additions or removals."

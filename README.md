@@ -1,0 +1,184 @@
+# D2P V2 · Design to Product
+
+Seven independent skills for coding agents that turn a business example into a design, an implementation and evidence that it works.
+
+Consider a receiver accepting one of two deliveries. The server saves the receipt, but the response never arrives.
+When the receiver clicks **Retry**, the app must return the same receipt and leave the other delivery open.
+D2P carries that rule from the first design discussion to the check on the deployed app.
+
+[Get started](#quick-start) · [Choose a skill](#choose-a-skill) · [Follow an example](#one-example-from-design-to-verification) · [Build an in-app defect tracker](guides/in-app-defect-tracker.md)
+
+## Quick start
+
+Start with one skill for one task. For a read-only trial, try `d2p-verification` on a change you already understand.
+
+1. Clone this repository or extract its ZIP. Open the `skills/` directory.
+2. Choose a destination below. Copy the **entire** `d2p-verification/` folder there, including its references and scripts.
+3. Open a fresh agent session in your application repository. Ask the agent to identify the skill and its file path.
+
+| Agent | Personal installation | Project installation, relative to the project root |
+| --- | --- | --- |
+| Codex | `~/.agents/skills/` | `.agents/skills/` |
+| Claude Code | `~/.claude/skills/` | `.claude/skills/` |
+| Cursor | `~/.cursor/skills/` | `.cursor/skills/` |
+
+`~` is your home directory. On Windows, use `$HOME` in PowerShell.
+A personal installation follows you across projects. A project installation lets a team review and version the same instructions.
+Check for an existing copy first. Two versions under the same skill name can make it hard to tell which one ran.
+
+For example, a Codex project installation places the entry point at `.agents/skills/d2p-verification/SKILL.md`.
+If discovery fails, check for an extra `skills/` directory, confirm your client supports the chosen location and reopen the session.
+
+**Try this prompt**
+
+```text
+Use d2p-verification to review the current diff. Pick one user-visible claim.
+What observation would prove it wrong? Inspect the existing evidence and
+tell me what is still unverified. Keep this read-only and stay offline.
+```
+
+A useful answer names the action, the expected outcome and a check that could fail.
+For example, a successful HTTP response alone cannot show whether the app saved a second receipt.
+
+## Choose a skill
+
+Install any subset, or copy all seven folders from `skills/`. Load only the skills relevant to the task.
+The pack supplies instructions and references. Your agent uses the tools and permissions available in your project.
+
+| When you need to… | Use | What to expect |
+| --- | --- | --- |
+| Resolve an ambiguous requirement | [d2p-discovery](skills/d2p-discovery/SKILL.md) | Concrete examples, acceptance criteria and the decisions still open |
+| Design the user experience and API | [d2p-design](skills/d2p-design/SKILL.md) | Screen states, permitted actions, responses and recovery behavior |
+| Decide what must persist | [d2p-database](skills/d2p-database/SKILL.md) | Record identity, constraints, transactions, queries and migration impact |
+| Diagnose a problem or implement an approved change | [d2p-development](skills/d2p-development/SKILL.md) | A reproducible failure or a focused change with evidence |
+| Decide which tests earn their place | [d2p-test-quality](skills/d2p-test-quality/SKILL.md) | The failure each test catches and evidence for any proposed removal |
+| Check a claim independently | [d2p-verification](skills/d2p-verification/SKILL.md) | Expected and observed results, supporting evidence and remaining gaps |
+| Assess a release | [d2p-release](skills/d2p-release/SKILL.md) | Verified revisions, outstanding checks and a readiness decision |
+
+## One example from design to verification
+
+### Agree on the business decision
+
+Start with the receiver's decision. Can they accept delivery A while delivery B stays open?
+Suppose the answer is yes. The **invariant** is the condition that must stay true through retries and reloads.
+For this example, the same acceptance request can create at most one receipt, and only the selected delivery changes.
+
+```text
+Use d2p-discovery to clarify partial delivery acceptance. Start with
+one order and two deliveries. Show how the decision affects the receiver.
+Ask about one unresolved business decision at a time. Leave the code unchanged.
+```
+
+### Design the screen and the data together
+
+Give the same example to `d2p-design` and `d2p-database`. They can work in parallel.
+Reconcile both designs through the API before implementation. A change confined to one layer can use that skill alone.
+
+| Situation | What the receiver sees | What the API and database must preserve |
+| --- | --- | --- |
+| Accept A | A is accepted. B stays open. | The saved receipt identifies A and its order. |
+| Reload | One of two deliveries is accepted. | The count and list refer to the same delivery IDs. |
+| Retry after a lost response | The original confirmation returns. | The same request returns the original receipt ID. |
+| Submit the same request twice at once | Both results agree. | The database prevents a duplicate receipt even when both requests race. |
+
+If the design stores a single status on the order, it cannot represent the first row. Resolve that mismatch before coding.
+
+```text
+Use d2p-design and d2p-database for the agreed delivery example.
+Map each action to the existing UI, API response and stored records.
+Show how a lost response and concurrent requests affect the result.
+Identify the owning files and the smallest check for each guarantee.
+Stop at the proposed design and wait for approval.
+```
+
+### Implement the approved scope
+
+The [engineering principles](engineering-principles.md) leave room for the agent to choose the implementation.
+Prefer an existing component, framework feature or maintained library when it meets the need.
+Keep eligibility and permissions in application code. Enforce permanent data constraints in the database.
+Make the internal work easy to review, from schema names and transaction boundaries to the tests and logs.
+
+For a contract change, ask which clients, stored records or unfinished jobs still use the old format.
+When every caller can switch together and existing data is compatible, keep one contract.
+If a staged rollout needs temporary support, identify the dependency and the condition for removing it.
+
+```text
+Use d2p-development to implement the approved delivery design.
+Use d2p-test-quality in each changed module. Reuse or extend existing checks
+where possible. Show how the checks catch a duplicate receipt and an
+unintended change to delivery B. Leave publication to a separate decision.
+```
+
+A regression test earns its place by catching a distinct failure. **Zero new tests is a valid result.**
+Before removing a suspected duplicate, exclude it in isolation and replay the fault.
+Confirm that the surviving assertion catches the same failure. A different role or timing can change what a test protects.
+Test maintenance happens during the requested work. The pack runs no scheduled cleanup.
+
+### Verify what the user actually gets
+
+The following results are illustrative. In a real review, identify the environment, build, role, test records and supporting evidence.
+
+| Claim | Target | Result | Observation or next check |
+| --- | --- | --- | --- |
+| Retry preserves the receipt | Local | Pass | The original request and retry returned receipt R7. A fresh read found one receipt. |
+| The sibling stays open | Local | Pass | After reload, B was still open and the accepted count was one. |
+| The receipt preview renders | Local | Fail | The viewer returned HTTP 200 and displayed extracted text. The rendered page was missing. |
+| The email arrived | Test | Blocked | A local simulator captured the message. The reviewer lacks access to the test mailbox. |
+| The deployed build handles retries | Test | Pending | Repeat the scenario after the intended UI and API revisions deploy. |
+
+A fallback can succeed while the primary action fails. Verify both outcomes separately.
+For feature QA and release readiness, use a fresh independent reviewer. Keep unavailable reviews pending.
+A focused change check can stand alone.
+
+```text
+Use d2p-verification to check the approved retry scenario in the local app.
+Compare receipt IDs and reload both deliveries. Identify simulated dependencies.
+Use d2p-release to assess what still needs a deployed check. Do not publish.
+```
+
+See [verification evidence](skills/d2p-verification/references/handover.md) and [release evidence](skills/d2p-release/references/evidence.md) for examples across builds.
+
+## Optional integrations
+
+### Build an in-app defect tracker
+
+The tracker is a separate, optional project. This pack includes a [guide to building one inside your app](guides/in-app-defect-tracker.md).
+
+For example, a receiver reports a duplicate receipt from the delivery screen. Capture the expected and observed outcomes,
+the affected delivery, the build and a request ID. Give the investigator enough context to reproduce the retry.
+Keep credentials and unrelated customer data out of the report. Link the original failure to the retest so a reviewer can confirm the fix.
+
+### Use the tools your project already has
+
+- **Navigation.** Use an existing `APP-MAP.md` or Graphify to locate ownership and callers. Confirm findings against the current source and tests.
+- **Diagrams.** Use the project's format or the optional [Archify skill](https://github.com/tt-a1i/archify). A sequence diagram can explain a retry. An entity relationship diagram can show the key that prevents duplicates.
+- **Accessibility.** Prefer the project's existing suite. The optional [axe runner](skills/d2p-verification/scripts/run-axe.mjs) needs Node.js 22+, `playwright`, `@axe-core/playwright` and a compatible browser. Both packages must resolve from the script folder. See [verification methods](skills/d2p-verification/references/methods.md) for usage and manual checks.
+
+Keep environment names, build commands, access rules and publishing approvals in the application repository.
+Installing a skill does not grant access to a service or permission to deploy.
+
+## Maintain the pack
+
+Each skill includes the parts of the [shared principles](engineering-principles.md) it needs to work independently.
+Edit the root document for shared decisions. Update the topic mapping in [the sync script](scripts/sync_principles.py) when adding or renaming a section.
+Keep task-specific instructions in the relevant `SKILL.md` or its references.
+
+Run these commands from the repository root with Python 3.10 or newer.
+
+```sh
+python scripts/sync_principles.py
+python scripts/sync_principles.py --check
+python -m unittest discover -s tests -v
+```
+
+The first command regenerates the skill references. The second checks for drift without writing.
+The [pack tests](tests/test_principles.py) check synchronization and whether each skill carries its own references.
+Run the application's own tests to verify product behavior.
+
+To update an installation, compare local edits, refresh the selected folders and confirm discovery in a new session.
+When migrating from V1, see the [skill mapping](guides/v1-audit.md). Avoid loading both versions for the same task.
+
+## Further reading
+
+- [Google on test doubles](https://abseil.io/resources/swe-book/html/ch13.html) and [Testing Library's guiding principles](https://testing-library.com/docs/guiding-principles/)
+- [Test coverage as a diagnostic](https://martinfowler.com/bliki/TestCoverage.html), [Meta's study of generated tests](https://arxiv.org/abs/2402.09171) and [mutation testing with Stryker](https://stryker-mutator.io/docs/)

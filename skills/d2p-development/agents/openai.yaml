@@ -1,0 +1,4 @@
+interface:
+  display_name: "D2P Development"
+  short_description: "Build changes and prevent repeat defects"
+  default_prompt: "Use $d2p-development to trace the issue and implement only the approved fix."

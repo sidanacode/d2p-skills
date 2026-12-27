@@ -1,0 +1,4 @@
+interface:
+  display_name: "D2P Release"
+  short_description: "Check release gates and deployed behavior"
+  default_prompt: "Use $d2p-release to assess release readiness for this revision without publishing changes."

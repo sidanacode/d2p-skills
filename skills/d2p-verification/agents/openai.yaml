@@ -1,0 +1,4 @@
+interface:
+  display_name: "D2P Verification"
+  short_description: "Verify behavior and report gaps in evidence"
+  default_prompt: "Use $d2p-verification to verify this change and distinguish local evidence from deployed results."

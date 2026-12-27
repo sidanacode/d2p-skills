@@ -1,0 +1,4 @@
+interface:
+  display_name: "D2P Design"
+  short_description: "Design the user experience and API contract"
+  default_prompt: "Use $d2p-design to design this workflow and explain the important trade-offs."

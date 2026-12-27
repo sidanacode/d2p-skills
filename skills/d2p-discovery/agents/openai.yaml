@@ -1,0 +1,4 @@
+interface:
+  display_name: "D2P Discovery"
+  short_description: "Resolve product decisions with concrete examples"
+  default_prompt: "Use $d2p-discovery to clarify the behavior and acceptance criteria for this request."

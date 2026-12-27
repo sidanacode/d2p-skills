@@ -1,0 +1,4 @@
+interface:
+  display_name: "D2P Database"
+  short_description: "Model business rules and verify database behavior"
+  default_prompt: "Use $d2p-database to design the data model and its checks for this workflow."
