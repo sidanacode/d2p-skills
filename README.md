@@ -2,7 +2,7 @@
 
 Seven coding agent skills for taking a business requirement from “hear me out” to “show me it works.”
 
-**Bhai, let the agent install its own skills.** Paste this into Codex, Claude Code or Cursor.
+**Let the agent install its own skills.** Paste this into Codex, Claude Code or Cursor.
 
 ```text
 Install all seven D2P skills from https://github.com/sidanacode/d2p-skills
