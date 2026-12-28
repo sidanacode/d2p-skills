@@ -10,11 +10,18 @@ D2P carries that rule from the first design discussion to the check on the deplo
 
 ## Quick start
 
-Start with one skill for one task. For a read-only trial, try `d2p-verification` on a change you already understand.
+Try `d2p-verification` on a change you already understand. The skills are Markdown instructions.
+You can use them without installing Python, Node.js or a separate service.
 
-1. Clone this repository or extract its ZIP. Open the `skills/` directory.
-2. Choose a destination below. Copy the **entire** `d2p-verification/` folder there, including its references and scripts.
-3. Open a fresh agent session in your application repository. Ask the agent to identify the skill and its file path.
+[Download and extract the ZIP](https://github.com/sidanacode/d2p-skills/archive/refs/heads/main.zip) or clone the repository.
+
+```sh
+git clone https://github.com/sidanacode/d2p-skills.git
+cd d2p-skills
+```
+
+Copy the **entire** [d2p-verification folder](skills/d2p-verification) into one destination below.
+For a project installation, use the root of **your application**. Keep the references and scripts beside `SKILL.md`.
 
 | Agent | Personal installation | Project installation, relative to the project root |
 | --- | --- | --- |
@@ -26,13 +33,46 @@ Start with one skill for one task. For a read-only trial, try `d2p-verification`
 A personal installation follows you across projects. A project installation lets a team review and version the same instructions.
 Check for an existing copy first. Two versions under the same skill name can make it hard to tell which one ran.
 
-For example, a Codex project installation places the entry point at `.agents/skills/d2p-verification/SKILL.md`.
-If discovery fails, check for an extra `skills/` directory, confirm your client supports the chosen location and reopen the session.
+<details>
+<summary>Copy commands for a personal installation on macOS, Linux or Windows</summary>
 
-**Try this prompt**
+Run one example from the extracted or cloned D2P folder. Both examples use Codex.
+For Claude Code or Cursor, replace `.agents` with `.claude` or `.cursor`. Both examples skip an existing copy.
+
+**macOS or Linux**
+
+```sh
+dest="$HOME/.agents/skills"
+if [ -e "$dest/d2p-verification" ] || [ -L "$dest/d2p-verification" ]; then
+  echo "Already installed. Compare the two folders before updating."
+else
+  mkdir -p "$dest" && cp -R skills/d2p-verification "$dest/"
+fi
+```
+
+**Windows PowerShell**
+
+```powershell
+$dest = Join-Path $HOME '.agents/skills'
+if (Test-Path -LiteralPath (Join-Path $dest 'd2p-verification')) {
+    Write-Output 'Already installed. Compare the two folders before updating.'
+} else {
+    New-Item -ItemType Directory -Path $dest -Force -ErrorAction Stop | Out-Null
+    Copy-Item -LiteralPath 'skills/d2p-verification' -Destination $dest -Recurse
+}
+```
+
+</details>
+
+**Check the installation**
+
+Open a fresh agent session in your application repository with a local change to review.
+For a personal Codex install, expect the path to end in `.agents/skills/d2p-verification/SKILL.md`.
+If the agent cannot find it, check for an extra `skills/` directory or a second copy in the project.
 
 ```text
-Use d2p-verification to review the current diff. Pick one user-visible claim.
+Load d2p-verification and show the path to its SKILL.md. If you cannot
+find it, stop and say so. Review the current diff. Pick one user-visible claim.
 What observation would prove it wrong? Inspect the existing evidence and
 tell me what is still unverified. Keep this read-only and stay offline.
 ```
@@ -42,7 +82,7 @@ For example, a successful HTTP response alone cannot show whether the app saved 
 
 ## Choose a skill
 
-Install any subset, or copy all seven folders from `skills/`. Load only the skills relevant to the task.
+Install any subset, or copy all seven folders from [skills/](skills/). Load only the skills relevant to the task.
 The pack supplies instructions and references. Your agent uses the tools and permissions available in your project.
 
 | When you need to… | Use | What to expect |
@@ -101,6 +141,7 @@ Make the internal work easy to review, from schema names and transaction boundar
 For a contract change, ask which clients, stored records or unfinished jobs still use the old format.
 When every caller can switch together and existing data is compatible, keep one contract.
 If a staged rollout needs temporary support, identify the dependency and the condition for removing it.
+Agree on the exact failure a fallback may handle and what the user should see. Keep other errors visible.
 
 ```text
 Use d2p-development to implement the approved delivery design.

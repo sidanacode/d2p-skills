@@ -33,8 +33,8 @@ Use your existing user, workspace and file models. These two tables are enough f
 
 | Record | Suggested fields | Guarantees |
 | --- | --- | --- |
-| Report | ID, workspace, reporter, submission ID, screen, record reference, expected, observed, status, assignee, revision, created time | One report per workspace, reporter and submission ID. A retry returns the same report. |
-| Event | ID, report ID, actor, time, event type, previous and new status, evidence reference, environment, build, note | A foreign key ties each event to its report. Append each change in the same transaction as the status update. |
+| Report | ID, workspace, reporter, submission ID, area, screen, record reference, expected, observed, status, assignee, revision, created time | One report per workspace, reporter and submission ID. A retry returns the same report. |
+| Event | ID, report ID, actor, time, event type, previous and new status, action, request ID, evidence reference, environment, build, note | A foreign key ties each event to its report. Append each change in the same transaction as the status update. |
 
 Derive the reporter, workspace and effective permissions from the authenticated request.
 Enforce access for each report, attachment and linked record. A report link grants no extra access to a business record.
@@ -70,6 +70,7 @@ For example, the first request can be as small as this.
 }
 ```
 
+Map `delivery-detail` to the Deliveries area on the server. Save the action and original request ID on the opening event.
 Reuse a submission ID only when retrying the same report. Reject conflicting content under an existing ID.
 Keep report IDs separate from the business operation's retry key. Filing a defect must never repeat the original action.
 
