@@ -22,6 +22,8 @@ Confirm the agreed fallback handles its trigger and unrelated errors remain visi
 For example, verify the requested slides visibly render. HTTP 200 with extracted text proves only text access.
 
 Compare expected and observed behavior. Attach the smallest useful proof, such as a redacted trace, screenshot, measurement or test result.
+For a required mechanism, verify both its use and the final user experience. Both must pass.
+For example, a native alert with an obsolete error fails even when the correct alert appears.
 Separate product defects from suggestions and environment failures.
 
 For feature QA, cover affected behavior, UI, accessibility, latency, API contracts, persistence and static checks.
