@@ -1,14 +1,51 @@
 # D2P V2 · Design to Product
 
-Seven independent skills for coding agents that turn a business example into a design, an implementation and evidence that it works.
+Seven coding agent skills for taking a business requirement from “hear me out” to “show me it works.”
 
-Consider a receiver accepting one of two deliveries. The server saves the receipt, but the response never arrives.
-When the receiver clicks **Retry**, the app must return the same receipt and leave the other delivery open.
-D2P carries that rule from the first design discussion to the check on the deployed app.
+**Bhai, let the agent install its own skills.** Paste this into Codex, Claude Code or Cursor.
 
-[Get started](#quick-start) · [Choose a skill](#choose-a-skill) · [Follow an example](#one-example-from-design-to-verification) · [Build an in-app defect tracker](guides/in-app-defect-tracker.md)
+```text
+Install all seven D2P skills from https://github.com/sidanacode/d2p-skills
+for my user account in this agent. Copy each complete skills/d2p-* folder
+to your personal skills directory. Leave my project alone.
+Skip existing copies and tell me which ones differ. Check each SKILL.md
+and its references. List the installed paths and any missing files.
+```
+
+Open a fresh session and try **“Use d2p-verification on my diff. What could still be broken even if every test passes?”**
+
+[Manual install](#quick-start) · [Pick a skill](#choose-a-skill) · [Walk through a feature](#one-example-from-design-to-verification) · [Build a defect tracker](guides/in-app-defect-tracker.md)
+
+![Two clicks, one receipt. Retrying delivery A returns receipt R7. Delivery B stays open.](assets/retry-receipt.svg)
+
+## Why I built this
+
+An agent tells me the **Accept** button works. Cool. What happens if I click it twice?
+
+Say the server saved the receipt but the response got lost. I hit **Retry**.
+That's the second click I want the agent to think about before it writes the first line of code.
+
+I want to decide whether a receiver can accept just one delivery on an order. I trust the agent to find the button component.
+Once we agree on the business rule, design the screen and the database together.
+Then show me the same receipt after a retry, the other delivery still open, and the records that prove it.
+
+**Care about the parts nobody sees.** Someone will read that migration at 2 a.m. It might be me.
+
+Here are a few questions I got tired of typing.
+
+| When the agent says… | I want to know… |
+| --- | --- |
+| “I added backward compatibility.” | For whom? We haven't shipped yet. Is there a real client, saved record or queued job that needs it? |
+| “The fallback worked.” | Great. Did the thing I actually asked for work? |
+| “I added 14 tests.” | Which bug would have slipped through the existing ones? |
+| “The count is right.” | Are they the **right** three deliveries? |
+
+I put those questions into [seven independent skills](#choose-a-skill). Use the ones that help. Your project gets the final say.
 
 ## Quick start
+
+<details>
+<summary>Prefer to install one skill by hand? Start here.</summary>
 
 Try `d2p-verification` on a change you already understand. The skills are Markdown instructions.
 You can use them without installing Python, Node.js or a separate service.
@@ -33,8 +70,7 @@ For a project installation, use the root of **your application**. Keep the refer
 A personal installation follows you across projects. A project installation lets a team review and version the same instructions.
 Check for an existing copy first. Two versions under the same skill name can make it hard to tell which one ran.
 
-<details>
-<summary>Copy commands for a personal installation on macOS, Linux or Windows</summary>
+**Copy commands for a personal installation**
 
 Run one example from the extracted or cloned D2P folder. Both examples use Codex.
 For Claude Code or Cursor, replace `.agents` with `.claude` or `.cursor`. Both examples skip an existing copy.
@@ -62,8 +98,6 @@ if (Test-Path -LiteralPath (Join-Path $dest 'd2p-verification')) {
 }
 ```
 
-</details>
-
 **Check the installation**
 
 Open a fresh agent session in your application repository with a local change to review.
@@ -79,6 +113,8 @@ tell me what is still unverified. Keep this read-only and stay offline.
 
 A useful answer names the action, the expected outcome and a check that could fail.
 For example, a successful HTTP response alone cannot show whether the app saved a second receipt.
+
+</details>
 
 ## Choose a skill
 
@@ -137,6 +173,9 @@ The [engineering principles](engineering-principles.md) leave room for the agent
 Prefer an existing component, framework feature or maintained library when it meets the need.
 Keep eligibility and permissions in application code. Enforce permanent data constraints in the database.
 Make the internal work easy to review, from schema names and transaction boundaries to the tests and logs.
+
+I like UUIDv7 for new UUID keys because nearby inserts tend to land together in a B-tree, with randomness left in the ID.
+If your existing key works, keep it. The retry guarantee comes from enforcing one receipt per request.
 
 For a contract change, ask which clients, stored records or unfinished jobs still use the old format.
 When every caller can switch together and existing data is compatible, keep one contract.

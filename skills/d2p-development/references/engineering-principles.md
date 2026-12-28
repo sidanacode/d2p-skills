@@ -62,9 +62,11 @@ Update the affected design, diagrams and API contract in the same change as the 
 Build only what current behavior requires. Separate stable business facts from policies that vary over time.
 Use typed policy data for real variations. Avoid hard-coded customer branches and speculative configuration systems.
 Define identity, cardinality, lifecycle, required fields, constraints, units, precision and rounding.
-By default, let the database generate UUIDv7 primary keys and set `created_at` and `updated_at` on insert.
+Choose primary keys for the workload. Keep existing keys that fit.
+For new UUID keys, prefer UUIDv7 when its timestamp prefix can improve B-tree insert locality.
+Random bits help avoid collisions. UUIDv7 does not guarantee strict creation order.
+By default, let the database generate surrogate keys and set `created_at` and `updated_at` on insert.
 On updates and upserts, preserve `created_at` and use database time for `updated_at`.
-Document any project-specific exception, such as a stable natural primary key.
 Use foreign keys and explicit queries. Avoid ORM relationship mappings.
 Enforce permanent data constraints in the database. Use a CHECK only when the condition must hold for every valid row.
 Keep business rules such as eligibility, permissions and workflow transitions in application code.
