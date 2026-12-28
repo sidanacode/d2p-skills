@@ -10,6 +10,8 @@ Check the [approval and implementation rules](references/engineering-principles.
 For a defect, separate the observed failure from the suspected cause. Check the existing defect record and pending fixes.
 For changes to stored data, use the agreed data model and its enforcement checks.
 Resolve conflicts between the UI, API and database designs before implementing the affected behavior.
+Follow the handoff links to the approved choices and exclusions. Check each against the implementation.
+If a named component cannot meet the requirement, show the gap and agree on a replacement before substituting it.
 Remove superseded paths in scope. Avoid speculative aliases and dual reads.
 Handle only the failure covered by an agreed fallback. Surface unexpected errors.
 For UI changes, keep selection, evidence, counts and actions in sync. Distinguish pending values from zero.

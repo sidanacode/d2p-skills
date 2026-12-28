@@ -7,7 +7,8 @@ description: Translate business requirements into UI/UX, screen states, workflow
 
 Apply the [engineering principles](references/engineering-principles.md) for the affected screens and contracts.
 
-Follow the project's approved design and terminology. Trace one real business example from input to outcome.
+Start at the project's documentation index. Read the feature concept and handoff. Name missing or unread sources.
+Follow the project's approved design and terminology. Trace one agreed business example from input to outcome.
 When the feature reads or changes stored data, pair this design with `d2p-database` or the project's equivalent.
 Both designs start from the same agreed requirements. Neither needs to wait for the other to start.
 Use an existing app map to find owners. Check Graphify or source for callers and verify paths against the current revision.
@@ -31,4 +32,7 @@ If one side models a single item and the other allows many, resolve that decisio
 Use [technical handover notes](references/boundaries.md) for integrations, diagrams or app maps.
 When a diagram is requested or needed for a design decision, prefer the local `archify` skill.
 Keep routine changes in text. Follow the project's required format.
-Keep small decisions small. Present the proposed design for approval before changing application code.
+Record agreed design changes in the owning contract. Link the decision to its business example.
+For each required component or mechanism, define how to prove its use and the visible result separately.
+Update the handoff with the next unresolved question before switching agents or pausing design.
+If edits are restricted, provide the unsaved handoff in chat. Get approval before changing application code.

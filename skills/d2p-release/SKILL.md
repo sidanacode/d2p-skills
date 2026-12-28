@@ -10,6 +10,8 @@ Keep assessments read-only. Apply the [local quality, verification and release p
 Identify the requested action, source revision, target branch and environment.
 Check the candidate against the current target and the project's release rules.
 Match the regression results and independent review to the candidate revision.
+Follow the handoff to each applicable decision and its proof. Flag unverified choices, substitutions and broken exclusions.
+Keep a successful fallback separate from evidence for the required path.
 If a required service is unavailable, name the blocked gate. Continue independent checks.
 
 Identify both paired builds and any overlap during rollout. A successful pipeline proves only the checks it ran.
