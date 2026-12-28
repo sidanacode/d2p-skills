@@ -16,7 +16,7 @@ Remove superseded paths in scope. Avoid speculative aliases and dual reads.
 Handle only the failure covered by an agreed fallback. Surface unexpected errors.
 For UI changes, keep selection, evidence, counts and actions in sync. Distinguish pending values from zero.
 Restore list context on Back. Preserve edits after validation errors and warn before discarding unsaved work.
-For triage, cleanup audits or repeated mistakes, use [diagnosis and prevention](references/corrections.md).
+For every confirmed defect, triage, cleanup audit or repeated mistake, use [diagnosis and prevention](references/corrections.md).
 
 For each module you change, use `d2p-test-quality` when available. Check existing assertions before adding tests.
 Retire a redundant test only after proving the remaining checks catch the same failure.

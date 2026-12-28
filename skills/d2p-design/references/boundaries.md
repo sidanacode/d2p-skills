@@ -34,13 +34,16 @@ Use `archify` locally when available. Otherwise use the project's diagram tool o
 Check labels and arrows against the source or proposal. Validate and inspect the rendered result.
 Keep draft files outside the repository unless the project stores diagrams there.
 
-## When ownership is unclear
+## Screen and workflow ownership
 
-An APP-MAP.md entry answers where to start. For example, a project might use this row.
+Use the existing ownership map. If absent, start APP-MAP.md with only the affected screens or workflows.
+Trace the route, component, data hook or caller, API and behavior test. Identify role differences and missing coverage.
+Verify paths on the selected revision. Keep planned paths visibly separate. Link to decisions in their owning records.
+For example, the receiver uses the delivery screen. Other roles can have different permitted actions.
 
 | Screen or workflow | Action | UI owner | API owner | Behavior check |
 | --- | --- | --- | --- | --- |
 | Delivery detail | Accept | src/delivery/Accept.tsx | api/delivery/accept.py | tests/test_accept.py |
 
-Use real relative paths from the selected revision. Update affected rows when ownership moves.
+Use repository-relative paths. Update affected rows when ownership moves.
 Keep the dependency graph in the existing graph tool.

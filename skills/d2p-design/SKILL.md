@@ -11,7 +11,8 @@ Start at the project's documentation index. Read the feature concept and handoff
 Follow the project's approved design and terminology. Trace one agreed business example from input to outcome.
 When the feature reads or changes stored data, pair this design with `d2p-database` or the project's equivalent.
 Both designs start from the same agreed requirements. Neither needs to wait for the other to start.
-Use an existing app map to find owners. Check Graphify or source for callers and verify paths against the current revision.
+Design owns the [screen and workflow map](references/boundaries.md#screen-and-workflow-ownership).
+Create missing entries and maintain the affected paths. In read-only work, return proposed entries.
 
 Show what changes at each boundary. Include the owning file or component, inputs, outputs and failure behavior.
 For a fallback, show what the user sees and which action remains available.
@@ -32,7 +33,7 @@ If one side models a single item and the other allows many, resolve that decisio
 Use [technical handover notes](references/boundaries.md) for integrations, diagrams or app maps.
 When a diagram is requested or needed for a design decision, prefer the local `archify` skill.
 Keep routine changes in text. Follow the project's required format.
-Record agreed design changes in the owning contract. Link the decision to its business example.
+Reconcile the owning contract with the agreed examples before approval. Link each change to its decision.
 For each required component or mechanism, define how to prove its use and the visible result separately.
 Update the handoff with the next unresolved question before switching agents or pausing design.
 If edits are restricted, provide the unsaved handoff in chat. Get approval before changing application code.

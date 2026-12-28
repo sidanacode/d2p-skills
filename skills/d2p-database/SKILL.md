@@ -15,6 +15,8 @@ Label any unverified assumptions. For a new product, justify the database and da
 ## Model the business rule
 
 - Identify each entity, business key, relationship, cardinality and lifecycle. Distinguish missing data from zero.
+- When a change targets one child record, show which key identifies it. Include a retry in the example.
+  Verify that repeating the same request applies the change once and leaves sibling records unchanged after reload.
 - Specify primary and foreign keys, uniqueness scope, nullability, checks, precision and units.
 - Preserve history for corrections. Separate changing policies from transactions when historical decisions depend on those policies.
 - Give each important rule an enforcement mechanism and a test that would catch a violation.

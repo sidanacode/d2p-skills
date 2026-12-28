@@ -67,7 +67,7 @@ For a project installation, use the root of **your application**. Keep the refer
 | Cursor | `~/.cursor/skills/` | `.cursor/skills/` |
 
 `~` is your home directory. On Windows, use `$HOME` in PowerShell.
-A personal installation follows you across projects. A project installation lets a team review and version the same instructions.
+A personal installation follows you across projects. For shared work, [pin the project installation](#version-project-installations).
 Check for an existing copy first. Two versions under the same skill name can make it hard to tell which one ran.
 
 **Copy commands for a personal installation**
@@ -218,7 +218,7 @@ The following results are illustrative. In a real review, identify the environme
 
 A fallback can succeed while the primary action fails. Verify both outcomes separately.
 For feature QA and release readiness, use a fresh independent reviewer. Keep unavailable reviews pending.
-A focused change check can stand alone.
+A focused change check covers only its stated scope. See [completion criteria](engineering-principles.md#verification).
 
 ```text
 Use d2p-verification to check the approved retry scenario in the local app.
@@ -240,7 +240,7 @@ Keep credentials and unrelated customer data out of the report. Link the origina
 
 ### Use the tools your project already has
 
-- **Navigation.** Use an existing `APP-MAP.md` or Graphify to locate ownership and callers. Confirm findings against the current source and tests.
+- **Navigation.** Use the [design ownership map](skills/d2p-design/references/boundaries.md#screen-and-workflow-ownership) for owners and Graphify for callers.
 - **Diagrams.** Use the project's format or the optional [Archify skill](https://github.com/tt-a1i/archify). A sequence diagram can explain a retry. An entity relationship diagram can show the key that prevents duplicates.
 - **Accessibility.** Prefer the project's existing suite. The optional [axe runner](skills/d2p-verification/scripts/run-axe.mjs) needs Node.js 22+, `playwright`, `@axe-core/playwright` and a compatible browser. Both packages must resolve from the script folder. See [verification methods](skills/d2p-verification/references/methods.md) for usage and manual checks.
 
@@ -263,10 +263,42 @@ python -m unittest discover -s tests -v
 
 The first command regenerates the skill references. The second checks for drift without writing.
 The [pack tests](tests/test_principles.py) check synchronization and whether each skill carries its own references.
+For each skill change, run the [blind behavior cases](tests/behavior.md) before release.
 Run the application's own tests to verify product behavior.
 
-To update an installation, compare local edits, refresh the selected folders and confirm discovery in a new session.
+### Version project installations
+
+Use one upstream pack. Keep project requirements in the project's agent instructions.
+Pin an immutable release commit or content digest for the selected folders. Review upgrades explicitly.
+CI must compare every bundled file and path with the pin, including added and removed files.
+Generate the pin from the reviewed source. Never regenerate it from the installation to make a failed check pass.
+
+For a complete pack on Linux with GNU tools, use a clean LF checkout.
+Run the following from the pack root. Save the output as `d2p.lock` beside the consumer's skills directory.
+Use the same folder selection for a subset.
+
+```bash
+set -eo pipefail
+cd skills
+test -z "$(find d2p-* -type l -print -quit)"
+find d2p-* -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum -b | sha256sum -b
+```
+
+In CI, start in the installed skills folder. Reject symlinks. Replace the final command with `sha256sum -c ../d2p.lock`.
+Review a pin change against the upstream release and the chosen skill set. A matching digest proves content equality only.
+Use the approved project pin and passing CI revision as adoption evidence. Keep upgrades separate from publication.
+
+Compare local edits before an upgrade. Confirm skill discovery in a new session.
 When migrating from V1, see the [skill mapping](guides/v1-audit.md). Avoid loading both versions for the same task.
+
+### Check whether the process helps
+
+Use [shared learnings](skills/d2p-development/references/corrections.md#shared-learning-lifecycle) to follow up on recurring gaps.
+At an upgrade review, compare similar release windows before and after each project's adoption.
+Count confirmed repeat defects per confirmed defect, missed decisions per reviewed decision and reworked changes per reviewed change.
+Use stable IDs and count each affected item once per measure. For rework, count returns due to missed requirements.
+Show totals, sample sizes, window and version from existing reviews and defect records. Flag missing data or different workloads.
+Avoid claims of improvement from an empty sample or changed scope.
 
 ## Further reading
 

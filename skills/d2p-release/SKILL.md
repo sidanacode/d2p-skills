@@ -9,8 +9,8 @@ Keep assessments read-only. Apply the [local quality, verification and release p
 
 Identify the requested action, source revision, target branch and environment.
 Check the candidate against the current target and the project's release rules.
-Match the regression results and independent review to the candidate revision.
-Follow the handoff to each applicable decision and its proof. Flag unverified choices, substitutions and broken exclusions.
+Check regression results against [Evidence across revisions](references/engineering-principles.md#evidence-across-revisions). Confirm the independent review covers the candidate.
+Apply the completion criteria in Verification. Flag substitutions and broken exclusions against the approved decisions.
 Keep a successful fallback separate from evidence for the required path.
 If a required service is unavailable, name the blocked gate. Continue independent checks.
 

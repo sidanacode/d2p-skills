@@ -22,6 +22,9 @@ Choose the smallest reliable check. A refactor that preserves the contract shoul
 Avoid mirroring production calculations, asserting mock setup, matching source text or testing each helper by default.
 An interaction matters when it is the contract, such as sending a payment once.
 For UI work, exercise the user's action and check the visible outcome.
+For conditional results, test both agreed branches. Trace a qualifying input from the real producer to the user action.
+An injected option can test the button while hiding a service that always returns an empty list.
+In this example, also prove that an ineligible input produces no option. Reuse checks that cover the whole path.
 If the requirement names a mechanism, also assert its use. A plain message cannot prove a native alert rendered.
 When a fallback could hide a regression, check the primary result directly. A status code alone can pass on either path.
 Cover old formats only while a supported caller, saved record or migration requires them.

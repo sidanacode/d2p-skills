@@ -22,7 +22,7 @@ If a decision is missing, illustrate its effect with one short example. Ask the 
 For example, two deliveries share one order. Should accepting one delivery close the entire order?
 Use the answer to refine the remaining cases. Leave routine implementation choices to the builder.
 
-Save each agreement, its exclusions and observable examples in the project's feature record as you go.
+Use the Business requirements section to reconcile the feature record before closing discovery.
 Record new gaps as open questions. Label recommendations until the user confirms them.
 Refresh the handoff before a switch. If edits are restricted, return the unsaved text in chat.
 Discovery ends before implementation.

@@ -11,6 +11,29 @@ If the request ends at diagnosis, return the findings without editing code or th
 Keep evidence, the approved plan and results in the project's existing defect records.
 Request separate approval for a data repair. Leave tracker closure to the business tester.
 
+## Where the defect escaped
+
+For each confirmed defect, identify the earliest stage that could have caught it and the evidence in the defect record.
+Distinguish a missing rule, a skipped rule and an ineffective check. If evidence is insufficient, record the uncertainty.
+Enforce an existing rule before adding guidance. For a reusable gap, link one sanitized proposal in the shared learning record.
+Update an existing match. For read-only work, suggest the entry in the handoff.
+
+### Shared learning lifecycle
+
+Keep one entry per recurring problem. Link to the feature or defect evidence. Leave private material in its project.
+An entry is a proposal until adopted. It cannot override a project rule or authorize work.
+
+| State | Evidence in the same entry |
+| --- | --- |
+| Open | Gap, affected skill, sanitized example and proposed check |
+| Under review | Owner, existing rule checked and candidate change or enforcement action |
+| Applied | Merged change, passing behavioral check and released version |
+| Declined | Reason and any evidence needed to reconsider |
+
+For an enforcement fix, link the existing skill version and the released enforcement change.
+Link adoption separately for each project. A released skill can still be absent from a project.
+Reopen the same entry if the check later fails. Preserve the earlier evidence.
+
 ## Turn a correction into a check
 
 Choose the smallest check that detects the actual error.

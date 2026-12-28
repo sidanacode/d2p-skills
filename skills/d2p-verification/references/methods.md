@@ -50,6 +50,7 @@ Compare the final database state with the user-visible result after reload.
 
 ## Performance
 
+Compare the measured result with the agreed target under the specified workload. Report missing baselines or conditions.
 Repeat the same action on comparable data and builds. Check timing, payload size and the sequence of requests.
 Keep external performance telemetry off for internal URLs. Use a production-like build for absolute results.
 Obtain explicit approval before load testing a shared environment.
