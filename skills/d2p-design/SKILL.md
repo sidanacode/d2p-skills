@@ -7,7 +7,7 @@ description: Translate business requirements into UI/UX, screen states, workflow
 
 Apply the [engineering principles](references/engineering-principles.md) for the affected screens and contracts.
 
-Start at the project's documentation index. Read the feature concept and handoff. Name missing or unread sources.
+Read the project's current feature decisions and handoff before designing. Name missing or unread sources.
 Follow the project's approved design and terminology. Trace one agreed business example from input to outcome.
 When the feature reads or changes stored data, pair this design with `d2p-database` or the project's equivalent.
 Both designs start from the same agreed requirements. Neither needs to wait for the other to start.

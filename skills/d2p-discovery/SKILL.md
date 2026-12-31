@@ -7,7 +7,7 @@ description: Clarify an ambiguous feature request, product decision or workflow.
 
 Apply the [business requirements and project decisions](references/engineering-principles.md) when clarifying scope.
 
-Read the feature concept and handoff from the project's documentation index. Report any missing or unread sources.
+Find the approved decisions and latest handoff in the project's chosen records. Report missing or unread sources.
 Resume at the first open decision. Check it against the user's goal and current behavior in the owning code.
 Use APP-MAP.md for ownership if available. Treat stale entries as leads.
 

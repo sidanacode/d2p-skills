@@ -28,12 +28,19 @@ Resolve routine technical details locally. Obtain approval before changing agree
 
 ### Resume a feature without the chat
 
-Start at the project's documentation index. Read the feature concept and latest handoff before asking questions.
-Check the actual branch and revision against the handoff. Use an app map for ownership only.
+Start with the project's chosen source for decisions and progress. Read both before asking questions.
+If the project uses an issue tracker, search open and closed work by feature name, aliases and report IDs.
+Read the approved rule and its reason in the feature record. Follow the linked work item for progress.
+If the project uses a documentation index, follow it to the feature concept and latest handoff.
+For onboarding, show how to find a decision by name, identify pending work and check access without a test write.
+Compare each affected checkout, revision and local change with the handoff. Use an app map for ownership only.
 Name unread sources, assumptions and the decisions that depend on them. A link alone is not evidence.
 Pause only work that requires the missing evidence. Give the smallest step that would unblock it.
 
-Keep one authoritative record for each decision, where the project specifies. Link to it from other locations.
+Keep one authoritative record for each decision. Link to it from other locations.
+Keep working plans temporary unless the project requires a saved plan. Avoid parallel handoff files.
+When one change spans repositories, link each review to the shared work item if the project uses one.
+If the API accepts 100 items but the screen still limits users to 50, report both results and keep the change open.
 Write in the user's terms. Show who acts, what changes and one observable example.
 Keep explicit choices, named components and exclusions with the decision. Link each to the proof it requires.
 When an agreement changes, update the original rule and examples. Identify what it replaces and what still applies.
@@ -47,10 +54,12 @@ For each delegation, including remote work, give the repository, branch, exact r
 Link to the approved choices, named components, exclusions, examples and required proof. Identify the integration owner.
 Verify the recipient can read that revision. Never assume they have local edits or private notes.
 
-Before pausing or changing agents, refresh the project handoff. Include the status, last decision with its source,
-next open question or action, constraints, unread sources, branch, commit and any uncommitted or unpushed work.
+At milestones and handoffs, update the existing record when authorized. Read it first, preserve concurrent edits
+and verify the saved result. If a save times out, check its effect before retrying.
+Include status, the last decision and its source, the next action, constraints and unread sources.
+Identify each branch, commit and any uncommitted or unpushed work.
 Check that a new reader can find the decision and continue without asking it again.
-If edits are out of scope, give the handoff text in chat and say what remains unsaved.
+For questions, stay read-only. If a requested update is blocked, give the unsaved change in chat.
 
 ## Decision clarity
 

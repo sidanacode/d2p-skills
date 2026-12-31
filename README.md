@@ -147,13 +147,15 @@ Ask about one unresolved business decision at a time. Leave the code unchanged.
 
 ### Pick up where another agent stopped
 
-Use your project's documentation index to find the feature concept and handoff.
-Keep each decision in one place. A handoff points to the decision and says what to do next.
+Start where your team keeps decisions. If you use a documentation index, follow its links.
+If you use GitLab, for example, keep the rule and reason in a feature issue.
+Link one work issue for the change, with the current evidence and next action across repositories.
+Keep the plan in chat unless your project requires a saved plan.
 
 Try this with a new chat on the same revision. Have the first agent save the partial delivery decision.
 Leave one question open, such as who can correct a receipt. Give the next agent only the feature name.
 It should find the status, explain what was settled and ask the open question without a transcript.
-If the first agent could not edit files, it should give you the unsaved handoff text instead.
+If the first agent could not save the handoff, it should give you the unsaved text instead.
 
 ### Design the screen and the data together
 

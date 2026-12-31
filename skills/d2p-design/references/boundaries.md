@@ -36,7 +36,8 @@ Keep draft files outside the repository unless the project stores diagrams there
 
 ## Screen and workflow ownership
 
-Use the existing ownership map. If absent, start APP-MAP.md with only the affected screens or workflows.
+Use the project's existing ownership map. If absent, add only the affected screens or workflows
+to the project's chosen design record when authorized. Use APP-MAP.md only if the project calls for it.
 Trace the route, component, data hook or caller, API and behavior test. Identify role differences and missing coverage.
 Verify paths on the selected revision. Keep planned paths visibly separate. Link to decisions in their owning records.
 For example, the receiver uses the delivery screen. Other roles can have different permitted actions.
